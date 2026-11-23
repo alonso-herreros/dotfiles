@@ -80,6 +80,7 @@ local scripts = "~/.scripts"
 local hypr_scripts = "~/.config/hypr/scripts"
 
 A.specialworkspace_tmp = "hyprctl eval 'hl.dsp.focus({workspace=\"special:tmp\"})'; "
+A.bluetooth_toggle = scripts .. "/system/bt_toggle.sh"
 A.volumectl     = scripts .. "/system/volume_ctl.sh"
 A.brightnessctl = scripts .. "/system/brightness_ctl.sh"
 A.lightswitch   = scripts .. "/system/lightswitch"
@@ -545,7 +546,7 @@ bind("SUPER+ALT + KP_Add",   exec(A.calc_float), F("u"))
 --# QUICK MENUS & CONTROLS ##
 --###########################
 
-bind("SUPER+CTRL+SHIFT + b", exec("scripts/system/bt_toggle.sh"), F("u"))
+bind("SUPER+CTRL+SHIFT + b", exec(A.bluetooth_toggle), F("u"))
 bind("SUPER+CTRL + b",      exec(A.bluetooth), F("u"))
 bind("SUPER+CTRL + n",      exec(A.network),   F("u"))
 bind("SUPER+CTRL + v",      exec(A.audio),     F("u"))
