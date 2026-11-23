@@ -4,9 +4,9 @@ Type=Application
 Name=Qalc
 GenericName=Calculator
 Comment=Qalculate! CLI
-Terminal=true
+Terminal=false
 TryExec=qalc
-Exec=qalc %F
+Exec=uwsm-app -T -- qalc %F
 Icon=qalculate
 Categories=Calculator;Math;ConsoleOnly;
 
