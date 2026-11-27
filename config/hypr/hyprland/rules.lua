@@ -167,3 +167,13 @@ layer_rule({
 	ignore_alpha = 0,
 	match = {namespace="launcher"},
 })
+
+
+-- Blur behind waybar
+layer_rule({
+	name = "waybar",
+	match = {namespace="waybar"},
+	blur = true,
+	blur_popups = true,
+	ignore_alpha = 0.05,
+})
