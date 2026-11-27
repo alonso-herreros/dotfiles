@@ -40,8 +40,8 @@ hl.config({misc = {
 
 	close_special_on_empty = true,
 
-	on_focus_under_fullscreen = 2,
-	--exit_window_retains_fullscreen = 2
+	on_focus_under_fullscreen = 1,
+	exit_window_retains_fullscreen = 2,
 
 	initial_workspace_tracking = 1,
 	--initial_workspace_token_timeout = ,
