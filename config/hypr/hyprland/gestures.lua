@@ -55,6 +55,7 @@ hl.gesture({ fingers=4, direction="pinchin", action="fullscreen", mode="maximize
 -- 	end
 -- })
 
+hl.gesture({ fingers=4, direction="up", action="fullscreen", mode="maximize"})
 -- Slower than fusuma
 -- hl.gesture({ fingers=4, direction="left",
 -- 	action=function()
