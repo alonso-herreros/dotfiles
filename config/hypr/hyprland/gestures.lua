@@ -27,8 +27,9 @@ hl.config({gestures = {
 -- hl.gesture({ fingers=3, direction="pinchout", action="float"})
 -- hl.gesture({ fingers=3, direction="pinchin", action="fullscreen", mode="maximize"})
 
+-- Integrated
+hl.gesture({ fingers=3, direction="down", action="special", workspace_name="tmp"})
 -- Slower than fusuma
---hl.gesture({ fingers=3, direction="down", action="special", workspace_name="tmp"})
 --hl.gesture({ fingers=3, direction="up",
 --	action=function()
 --		hl.dsp.focus({ workspace="1" })

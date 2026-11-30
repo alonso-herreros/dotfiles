@@ -2,8 +2,9 @@ swipe:
   3:
     up:
       command: hyprctl dispatch 'hl.dsp.focus({workspace="previous_per_monitor"})'
-    down:
-      command: hyprctl dispatch 'hl.dsp.workspace.toggle_special("tmp")'
+    # Handled natively by hyprland
+    # down:
+    #   command: hyprctl dispatch 'hl.dsp.workspace.toggle_special("tmp")'
     left:
       command: hyprctl dispatch 'hl.dsp.send_shortcut({mods="CTRL", key="Tab"})'
     right:
