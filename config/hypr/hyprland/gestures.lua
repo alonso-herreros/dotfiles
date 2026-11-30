@@ -32,18 +32,17 @@ hl.gesture({ fingers=3, direction="down", action="special", workspace_name="tmp"
 -- Slower than fusuma
 --hl.gesture({ fingers=3, direction="up",
 --	action=function()
---		hl.dsp.focus({ workspace="1" })
+--		hl.dispatch(hl.dsp.focus({workspace="previous_per_monitor"}))
 --	end
 --})
--- Doesn't work?
 --hl.gesture({ fingers=3, direction="left",
 --	action=function()
---		hl.dsp.send_shortcut("CTRL", "Tab", "activewindow")
+--		hl.dispatch(hl.dsp.send_shortcut({mods="CTRL", key="Tab"}))
 --	end
 --})
 --hl.gesture({ fingers=3, direction="right",
 --	action=function()
---		hl.dsp.send_shortcut("CTRL SHIFT", "Tab", "activewindow")
+--		hl.dispatch(hl.dsp.send_shortcut({mods="CTRL+SHIFT", key="Tab"}))
 --	end
 --})
 hl.gesture({ fingers=3, direction="pinchout",
