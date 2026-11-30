@@ -46,6 +46,11 @@ hl.gesture({ fingers=3, direction="down", action="special", workspace_name="tmp"
 --		hl.dsp.send_shortcut("CTRL SHIFT", "Tab", "activewindow")
 --	end
 --})
+hl.gesture({ fingers=3, direction="pinchout",
+	action=function()
+		hl.dispatch(hl.dsp.send_shortcut({mods="CTRL", key="w"}))
+	end
+})
 
 hl.gesture({ fingers=4, direction="pinchout", action="close"})
 
