@@ -378,6 +378,7 @@ bind("SUPER+ALT + d",   exec("dunstctl context"),     F("u"))
 bind("XF86AudioRaiseVolume", exec(A.volumectl .. " -ui 5"), F("ule"))
 bind("XF86AudioLowerVolume", exec(A.volumectl .. " -d 5"), F("ule"))
 bind("XF86AudioMute",        exec(A.volumectl .. " -t"), F("ule"))
+bind("XF86Launch6",          exec(A.volumectl .. " --default-source -t"), F("ule"))
 
 bind("SUPER+CTRL + mouse_up",   exec(A.volumectl .. " -i 5"), F("ul"))
 bind("SUPER+CTRL + mouse_down", exec(A.volumectl .. " -d 5"), F("ul"))
