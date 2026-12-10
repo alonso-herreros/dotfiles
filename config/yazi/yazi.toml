@@ -88,6 +88,10 @@ media-inspect = [
 	{ run = "ffprobe -hide_banner %s | $PAGER", desc = "FFprobe",  block = true },
 ]
 
+markdown = [
+	{ run = "obsidian %s &", desc = "Obsidian",  for = "linux", orphan = true },
+]
+
 json-view = [
 	{ run = "{ echo %s; jq -C . %s; } | less --header=1", desc = "JQ",  block = true },
 ]
@@ -138,6 +142,8 @@ rules = [
 	# QALC
 	{ url  = "*.qalc", use = [ "edit", "qalc", "view", "compare" ] },
 
+	# Markdown
+	{ url = "*.md", use = [ "edit", "view", "compare", "markdown", "checksum" ] },
 	# Data
 	{ url = "*.yml", use = [ "edit", "yaml-view", "view", "compare", "checksum" ] },
 	{ mime = "application/{json,jsonc,ndjson}", use = [ "edit", "json-view", "view", "compare", "checksum" ] },
