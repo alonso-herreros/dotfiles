@@ -169,6 +169,8 @@ p-   = "!git push -q &"                                         #abbr
 
 pl   = pull                                                     #abbr
 plr  = pull --rebase                                            #abbr
+pln  = pull --no-recurse-submodules                             #abbr
+plrn = pull --rebase --no-recurse-submodules                    #abbr
 pla  = pull --autostash                                         #abbr
 plar = pull --autostash --rebase                                #abbr
 plom = pull origin main                                         #abbr
