@@ -215,7 +215,7 @@ bind("SUPER + g", group.toggle(), F("u"))
 -- Ungroup a window with MOD + Shift + g
 bind("SUPER+SHIFT + g", win.move({out_of_group=true}), F("u"))
 -- Toggle the group's lock with MOD + Ctrl + g
-bind("SUPER+CTRL + g", group.lock_active(), F("u"))
+bind("SUPER+CTRL + g", group.lock(), F("u"))
 
 -- Group tabbing with MOD+ALT + hl
 bind("SUPER+CTRL + Tab",       group.next(), F("u"))
