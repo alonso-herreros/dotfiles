@@ -141,6 +141,24 @@ win_rule({match = {class="AutoFirma", title="AutoFirma v.*"}, tile=true})
 -- Steam
 win_rule({match = {class="steam"}, tile=true})
 
+-- Kando
+win_rule({
+  name = "kando",
+  match = {
+      class = "menu.kando.Kando",
+      title = "Kando Menu"
+  },
+  no_blur = true,
+  opaque = true,
+  move = {0, 0},
+  rounding = 0,
+  size = { "100%", "100%" },
+  border_size = 0,
+  no_anim = true,
+  float = true,
+  pin = true
+})
+
 
 -- ==== ALL ====
 win_rule({match = {class=".*"}, suppress_event="maximize"}) -- You'll probably like this

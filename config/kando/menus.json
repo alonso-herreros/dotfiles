@@ -1,0 +1,1130 @@
+{
+  "version": "3.0.1",
+  "menus": [
+    {
+      "root": {
+        "name": "Main Menu",
+        "icon": "logo-small.svg",
+        "iconTheme": "kando",
+        "type": "root",
+        "activateWorkflow": {
+          "quickSelectKey": "Escape",
+          "actions": [
+            {
+              "type": "close-menu"
+            }
+          ]
+        },
+        "children": [
+          {
+            "name": "Quick settings",
+            "icon": "settings",
+            "iconTheme": "material-symbols-rounded",
+            "type": "submenu",
+            "openWorkflow": {
+              "quickSelectKey": "S",
+              "actions": []
+            },
+            "activateWorkflow": {
+              "quickSelectKey": "Escape",
+              "actions": [
+                {
+                  "type": "close-submenu"
+                }
+              ]
+            },
+            "children": [
+              {
+                "name": "Toggle bluetooth",
+                "icon": "bluetooth",
+                "iconTheme": "material-symbols-rounded",
+                "type": "button",
+                "selectWorkflow": {
+                  "actions": [
+                    {
+                      "type": "execute-command",
+                      "command": "~/.scripts/system/bt_toggle.sh",
+                      "detached": false,
+                      "isolated": false
+                    },
+                    {
+                      "type": "close-menu"
+                    }
+                  ],
+                  "quickSelectKey": "B"
+                }
+              },
+              {
+                "name": "Toggle Tailscale",
+                "icon": "tailscale",
+                "iconTheme": "simple-icons",
+                "type": "button",
+                "selectWorkflow": {
+                  "actions": [
+                    {
+                      "type": "execute-command",
+                      "command": "tailscale status | grep 'stopped\\.' && tailscale up || tailscale down",
+                      "detached": false,
+                      "isolated": false
+                    },
+                    {
+                      "type": "close-menu"
+                    }
+                  ],
+                  "quickSelectKey": "V"
+                }
+              },
+              {
+                "name": "Toggle mic mute",
+                "icon": "mic_off",
+                "iconTheme": "material-symbols-rounded",
+                "type": "button",
+                "selectWorkflow": {
+                  "actions": [
+                    {
+                      "type": "execute-command",
+                      "command": "~/.scripts/system/volume_ctl.sh --default-source -t",
+                      "detached": false,
+                      "isolated": false
+                    },
+                    {
+                      "type": "close-menu"
+                    }
+                  ],
+                  "quickSelectKey": "M"
+                }
+              },
+              {
+                "name": "Toggle mute",
+                "icon": "volume_off",
+                "iconTheme": "material-symbols-rounded",
+                "type": "button",
+                "selectWorkflow": {
+                  "actions": [
+                    {
+                      "type": "execute-command",
+                      "command": "~/.scripts/system/volume_ctl.sh -t",
+                      "detached": false,
+                      "isolated": false
+                    },
+                    {
+                      "type": "close-menu"
+                    }
+                  ],
+                  "quickSelectKey": "S"
+                }
+              },
+              {
+                "name": "Toggle light/dark mode",
+                "icon": "sunny",
+                "iconTheme": "material-symbols-rounded",
+                "type": "button",
+                "selectWorkflow": {
+                  "actions": [
+                    {
+                      "type": "execute-command",
+                      "command": "~/.scripts/system/lightswitch toggle",
+                      "detached": false,
+                      "isolated": false
+                    },
+                    {
+                      "type": "close-menu"
+                    }
+                  ],
+                  "quickSelectKey": "T"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Window operations",
+            "icon": "select_window",
+            "iconTheme": "material-symbols-rounded",
+            "type": "button",
+            "selectWorkflow": {
+              "quickSelectKey": "-",
+              "actions": [
+                {
+                  "type": "open-menu",
+                  "menu": "Window operations"
+                }
+              ]
+            }
+          },
+          {
+            "name": "Audio",
+            "icon": "play_circle",
+            "iconTheme": "material-symbols-rounded",
+            "type": "submenu",
+            "openWorkflow": {
+              "quickSelectKey": "A",
+              "actions": []
+            },
+            "activateWorkflow": {
+              "quickSelectKey": "Backspace",
+              "actions": [
+                {
+                  "type": "close-submenu"
+                }
+              ]
+            },
+            "children": [
+              {
+                "name": "Next Track",
+                "icon": "skip_next",
+                "iconTheme": "material-symbols-rounded",
+                "type": "button",
+                "angle": 90,
+                "selectWorkflow": {
+                  "quickSelectKey": "N",
+                  "actions": [
+                    {
+                      "type": "simulate-hotkey",
+                      "hotkey": "MediaTrackNext"
+                    },
+                    {
+                      "type": "close-menu"
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "Play / Pause",
+                "icon": "play_pause",
+                "iconTheme": "material-symbols-rounded",
+                "type": "button",
+                "selectWorkflow": {
+                  "quickSelectKey": "P",
+                  "actions": [
+                    {
+                      "type": "simulate-hotkey",
+                      "hotkey": "MediaPlayPause"
+                    },
+                    {
+                      "type": "close-menu"
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "Mute",
+                "icon": "music_off",
+                "iconTheme": "material-symbols-rounded",
+                "type": "button",
+                "selectWorkflow": {
+                  "quickSelectKey": "M",
+                  "actions": [
+                    {
+                      "type": "simulate-hotkey",
+                      "hotkey": "AudioVolumeMute"
+                    },
+                    {
+                      "type": "close-menu"
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "Previous Track",
+                "icon": "skip_previous",
+                "iconTheme": "material-symbols-rounded",
+                "type": "button",
+                "angle": 270,
+                "selectWorkflow": {
+                  "quickSelectKey": "P",
+                  "actions": [
+                    {
+                      "type": "simulate-hotkey",
+                      "hotkey": "MediaTrackPrevious"
+                    },
+                    {
+                      "type": "close-menu"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "name": "Capture",
+            "icon": "camera",
+            "iconTheme": "material-symbols-rounded",
+            "type": "submenu",
+            "openWorkflow": {
+              "quickSelectKey": "C",
+              "actions": []
+            },
+            "activateWorkflow": {
+              "quickSelectKey": "Backspace",
+              "actions": [
+                {
+                  "type": "close-submenu"
+                }
+              ]
+            },
+            "children": [
+              {
+                "name": "Recording",
+                "icon": "video_camera_back",
+                "iconTheme": "material-symbols-rounded",
+                "type": "submenu",
+                "openWorkflow": {
+                  "quickSelectKey": "R",
+                  "actions": []
+                },
+                "activateWorkflow": {
+                  "quickSelectKey": "Backspace",
+                  "actions": [
+                    {
+                      "type": "close-submenu"
+                    }
+                  ]
+                },
+                "children": [
+                  {
+                    "name": "Stop recording",
+                    "icon": "stop_circle",
+                    "iconTheme": "material-symbols-rounded",
+                    "type": "button",
+                    "selectWorkflow": {
+                      "quickSelectKey": "S",
+                      "actions": [
+                        {
+                          "type": "execute-command",
+                          "command": "hyprcap rec-stop -z -c -n",
+                          "detached": true,
+                          "isolated": false
+                        },
+                        {
+                          "type": "close-menu"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name": "Record...",
+                    "icon": "more_horiz",
+                    "iconTheme": "material-symbols-rounded",
+                    "type": "button",
+                    "selectWorkflow": {
+                      "quickSelectKey": "Space",
+                      "actions": [
+                        {
+                          "type": "execute-command",
+                          "command": "hyprcap rec -z -c -n",
+                          "detached": true,
+                          "isolated": false
+                        },
+                        {
+                          "type": "close-menu"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name": "Record active monitor",
+                    "icon": "desktop_windows",
+                    "iconTheme": "material-symbols-rounded",
+                    "type": "button",
+                    "selectWorkflow": {
+                      "quickSelectKey": "M",
+                      "actions": [
+                        {
+                          "type": "execute-command",
+                          "command": "hyprcap rec window -z -c -n",
+                          "detached": true,
+                          "isolated": false
+                        },
+                        {
+                          "type": "close-menu"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name": "Record region",
+                    "icon": "activity_zone",
+                    "iconTheme": "material-symbols-rounded",
+                    "type": "button",
+                    "selectWorkflow": {
+                      "quickSelectKey": "R",
+                      "actions": [
+                        {
+                          "type": "execute-command",
+                          "command": "hyprcap rec region -z -c -n",
+                          "detached": true,
+                          "isolated": false
+                        },
+                        {
+                          "type": "close-menu"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name": "Record active window",
+                    "icon": "ad",
+                    "iconTheme": "material-symbols-rounded",
+                    "type": "button",
+                    "selectWorkflow": {
+                      "quickSelectKey": "A",
+                      "actions": [
+                        {
+                          "type": "execute-command",
+                          "command": "hyprcap rec window:active -z -c -n",
+                          "detached": true,
+                          "isolated": false
+                        },
+                        {
+                          "type": "close-menu"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name": "Record a window",
+                    "icon": "select_window",
+                    "iconTheme": "material-symbols-rounded",
+                    "type": "button",
+                    "selectWorkflow": {
+                      "quickSelectKey": "W",
+                      "actions": [
+                        {
+                          "type": "execute-command",
+                          "command": "hyprcap rec window -z -c -n",
+                          "detached": true,
+                          "isolated": false
+                        },
+                        {
+                          "type": "close-menu"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "Screenshot",
+                "icon": "photo_camera_back",
+                "iconTheme": "material-symbols-rounded",
+                "type": "submenu",
+                "openWorkflow": {
+                  "quickSelectKey": "S",
+                  "actions": []
+                },
+                "activateWorkflow": {
+                  "quickSelectKey": "Backspace",
+                  "actions": [
+                    {
+                      "type": "close-submenu"
+                    }
+                  ]
+                },
+                "children": [
+                  {
+                    "name": "Screenshot active window",
+                    "icon": "ad",
+                    "iconTheme": "material-symbols-rounded",
+                    "type": "button",
+                    "selectWorkflow": {
+                      "quickSelectKey": "A",
+                      "actions": [
+                        {
+                          "type": "execute-command",
+                          "command": "hyprcap shot window:active -z -c -n",
+                          "detached": true,
+                          "isolated": false
+                        },
+                        {
+                          "type": "close-menu"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name": "Screenshot a window",
+                    "icon": "select_window",
+                    "iconTheme": "material-symbols-rounded",
+                    "type": "button",
+                    "selectWorkflow": {
+                      "quickSelectKey": "W",
+                      "actions": [
+                        {
+                          "type": "execute-command",
+                          "command": "hyprcap shot window -z -c -n",
+                          "detached": true,
+                          "isolated": false
+                        },
+                        {
+                          "type": "close-menu"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name": "Screenshot any",
+                    "icon": "more_horiz",
+                    "iconTheme": "material-symbols-rounded",
+                    "type": "button",
+                    "selectWorkflow": {
+                      "quickSelectKey": "Space",
+                      "actions": [
+                        {
+                          "type": "execute-command",
+                          "command": "hyprcap shot -z -c -n",
+                          "detached": true,
+                          "isolated": false
+                        },
+                        {
+                          "type": "close-menu"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name": "Screenshot active monitor",
+                    "icon": "desktop_windows",
+                    "iconTheme": "material-symbols-rounded",
+                    "type": "button",
+                    "selectWorkflow": {
+                      "quickSelectKey": "M",
+                      "actions": [
+                        {
+                          "type": "execute-command",
+                          "command": "hyprcap shot window -z -c -n",
+                          "detached": true,
+                          "isolated": false
+                        },
+                        {
+                          "type": "close-menu"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name": "Screenshot region",
+                    "icon": "activity_zone",
+                    "iconTheme": "material-symbols-rounded",
+                    "type": "button",
+                    "selectWorkflow": {
+                      "quickSelectKey": "R",
+                      "actions": [
+                        {
+                          "type": "execute-command",
+                          "command": "hyprcap shot region -z -c -n",
+                          "detached": true,
+                          "isolated": false
+                        },
+                        {
+                          "type": "close-menu"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Apps",
+            "icon": "apps",
+            "iconTheme": "material-symbols-rounded",
+            "type": "submenu",
+            "angle": 0,
+            "openWorkflow": {
+              "quickSelectKey": "R",
+              "actions": []
+            },
+            "activateWorkflow": {
+              "quickSelectKey": "Backspace",
+              "actions": [
+                {
+                  "type": "close-submenu"
+                }
+              ]
+            },
+            "children": [
+              {
+                "name": "Chat",
+                "icon": "chat",
+                "iconTheme": "material-symbols-rounded",
+                "type": "button",
+                "selectWorkflow": {
+                  "quickSelectKey": "W",
+                  "actions": [
+                    {
+                      "type": "execute-command",
+                      "command": "hyprctl dispatch 'hl.dsp.exec_raw(require(\"aliases\").chat)'",
+                      "detached": true,
+                      "isolated": false
+                    },
+                    {
+                      "type": "close-menu"
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "Music",
+                "icon": "music_note",
+                "iconTheme": "material-symbols-rounded",
+                "type": "button",
+                "selectWorkflow": {
+                  "quickSelectKey": "S",
+                  "actions": [
+                    {
+                      "type": "execute-command",
+                      "command": "hyprctl dispatch 'hl.dsp.exec_raw(require(\"aliases\").music)'",
+                      "detached": true,
+                      "isolated": false
+                    },
+                    {
+                      "type": "close-menu"
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "Web Browser",
+                "icon": "globe",
+                "iconTheme": "material-symbols-rounded",
+                "type": "button",
+                "selectWorkflow": {
+                  "quickSelectKey": "B",
+                  "actions": [
+                    {
+                      "type": "open-uri",
+                      "uri": "hyprctl dispatch 'hl.dsp.exec_raw(require(\"aliases\").browser)'"
+                    },
+                    {
+                      "type": "close-menu"
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "App menu",
+                "icon": "apps",
+                "iconTheme": "material-symbols-rounded",
+                "type": "button",
+                "angle": 0,
+                "selectWorkflow": {
+                  "quickSelectKey": "R",
+                  "actions": [
+                    {
+                      "type": "execute-command",
+                      "command": "hyprctl dispatch 'hl.dsp.exec_raw(require(\"aliases\").menu)'",
+                      "detached": true,
+                      "isolated": false
+                    },
+                    {
+                      "type": "close-menu"
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "Terminal",
+                "icon": "terminal",
+                "iconTheme": "material-symbols-rounded",
+                "type": "button",
+                "selectWorkflow": {
+                  "quickSelectKey": "Return",
+                  "actions": [
+                    {
+                      "type": "execute-command",
+                      "command": "hyprctl dispatch 'hl.dsp.exec_raw(require(\"aliases\").terminal)'",
+                      "detached": true,
+                      "isolated": false
+                    },
+                    {
+                      "type": "close-menu"
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "Calculator",
+                "icon": "calculate",
+                "iconTheme": "material-symbols-rounded",
+                "type": "button",
+                "selectWorkflow": {
+                  "quickSelectKey": "Plus",
+                  "actions": [
+                    {
+                      "type": "execute-command",
+                      "command": "hyprctl dispatch 'hl.dsp.exec_raw(require(\"aliases\").calc)'",
+                      "detached": true,
+                      "isolated": false
+                    },
+                    {
+                      "type": "close-menu"
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "Notepad",
+                "icon": "edit_note",
+                "iconTheme": "material-symbols-rounded",
+                "type": "button",
+                "selectWorkflow": {
+                  "quickSelectKey": "N",
+                  "actions": [
+                    {
+                      "type": "execute-command",
+                      "command": "hyprctl dispatch 'hl.dsp.exec_raw(require(\"aliases\").notepad)'",
+                      "detached": true,
+                      "isolated": false
+                    },
+                    {
+                      "type": "close-menu"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "shortcut": "Control+Space",
+      "shortcutID": "main-menu",
+      "useFixedPosition": false,
+      "fixedMenuPosition": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "anchored": false,
+      "hoverMode": false,
+      "tags": []
+    },
+    {
+      "root": {
+        "name": "Window operations",
+        "icon": "select_window",
+        "iconTheme": "material-symbols-rounded",
+        "type": "root",
+        "activateWorkflow": {
+          "quickSelectKey": "Escape",
+          "actions": [
+            {
+              "type": "close-menu"
+            }
+          ]
+        },
+        "children": [
+          {
+            "name": "Close",
+            "icon": "close",
+            "iconTheme": "material-symbols-rounded",
+            "type": "button",
+            "selectWorkflow": {
+              "quickSelectKey": "Backspace",
+              "actions": [
+                {
+                  "type": "close-menu"
+                },
+                {
+                  "type": "execute-command",
+                  "command": "hyprctl notify 2 5000 0 \"Use   + MMB  or   + 󰁮  to close a window\"",
+                  "detached": true,
+                  "isolated": false
+                }
+              ]
+            }
+          },
+          {
+            "name": "Focus up",
+            "icon": "arrow_upward",
+            "iconTheme": "material-symbols-rounded",
+            "type": "button",
+            "angle": 0,
+            "selectWorkflow": {
+              "quickSelectKey": "W",
+              "actions": [
+                {
+                  "type": "close-menu"
+                },
+                {
+                  "type": "execute-command",
+                  "command": "hyprctl dispatch 'hl.dsp.focus({direction=\"up\"})'",
+                  "detached": false,
+                  "isolated": false
+                }
+              ]
+            }
+          },
+          {
+            "name": "Move",
+            "icon": "drag_pan",
+            "iconTheme": "material-symbols-rounded",
+            "type": "button",
+            "selectWorkflow": {
+              "quickSelectKey": "M",
+              "actions": [
+                {
+                  "type": "close-menu"
+                },
+                {
+                  "type": "execute-command",
+                  "command": "hyprctl notify 2 5000 0 \"Use   + ↗󰍽  or   + 󰘶 + hjkl  to move a window\"",
+                  "detached": true,
+                  "isolated": false
+                }
+              ]
+            }
+          },
+          {
+            "name": "Focus right",
+            "icon": "arrow_forward",
+            "iconTheme": "material-symbols-rounded",
+            "type": "button",
+            "angle": 90,
+            "selectWorkflow": {
+              "quickSelectKey": "D",
+              "actions": [
+                {
+                  "type": "close-menu"
+                },
+                {
+                  "type": "execute-command",
+                  "command": "hyprctl dispatch 'hl.dsp.focus({direction=\"right\"})'",
+                  "detached": false,
+                  "isolated": false
+                }
+              ]
+            }
+          },
+          {
+            "name": "Fullscreen state",
+            "icon": "resize",
+            "iconTheme": "material-symbols-rounded",
+            "type": "submenu",
+            "openWorkflow": {
+              "quickSelectKey": "C",
+              "actions": []
+            },
+            "activateWorkflow": {
+              "quickSelectKey": "Backspace",
+              "actions": [
+                {
+                  "type": "close-submenu"
+                }
+              ]
+            },
+            "children": [
+              {
+                "name": "Resize",
+                "icon": "mobiledata_arrows",
+                "iconTheme": "material-symbols-rounded",
+                "type": "button",
+                "selectWorkflow": {
+                  "quickSelectKey": "R",
+                  "actions": [
+                    {
+                      "type": "close-menu"
+                    },
+                    {
+                      "type": "execute-command",
+                      "command": "hyprctl notify 2 5000 0 \"Use   + 󰍽↖  or   + CTRL + h/j/k/l  to resize a window\"",
+                      "detached": true,
+                      "isolated": false
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "Maximize",
+                "icon": "open_in_full",
+                "iconTheme": "material-symbols-rounded",
+                "type": "button",
+                "selectWorkflow": {
+                  "quickSelectKey": "Space",
+                  "actions": [
+                    {
+                      "type": "close-menu"
+                    },
+                    {
+                      "type": "execute-command",
+                      "command": "hyprctl dispatch 'hl.dsp.window.fullscreen({mode=\"maximized\"})'",
+                      "detached": false,
+                      "isolated": false
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "Normal",
+                "icon": "fullscreen_exit",
+                "iconTheme": "material-symbols-rounded",
+                "type": "button",
+                "selectWorkflow": {
+                  "quickSelectKey": "-",
+                  "actions": [
+                    {
+                      "type": "close-menu"
+                    },
+                    {
+                      "type": "execute-command",
+                      "command": "hyprctl dispatch 'hl.dsp.window.fullscreen({action=\"unset\"})'",
+                      "detached": false,
+                      "isolated": false
+                    },
+                    {
+                      "type": "execute-command",
+                      "command": "hyprctl dispatch 'hl.dsp.window.fullscreen({mode=\"maximized\", action=\"unset\"})'",
+                      "detached": true,
+                      "isolated": false
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "Fullscreen",
+                "icon": "fullscreen",
+                "iconTheme": "material-symbols-rounded",
+                "type": "button",
+                "selectWorkflow": {
+                  "quickSelectKey": "F11",
+                  "actions": [
+                    {
+                      "type": "close-menu"
+                    },
+                    {
+                      "type": "execute-command",
+                      "command": "hyprctl dispatch 'hl.dsp.window.fullscreen({mode=\"fullscreen\"})'",
+                      "detached": false,
+                      "isolated": false
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "name": "Focus down",
+            "icon": "arrow_downward",
+            "iconTheme": "material-symbols-rounded",
+            "type": "button",
+            "angle": 180,
+            "selectWorkflow": {
+              "quickSelectKey": "S",
+              "actions": [
+                {
+                  "type": "close-menu"
+                },
+                {
+                  "type": "execute-command",
+                  "command": "hyprctl dispatch 'hl.dsp.focus({direction=\"down\"})'",
+                  "detached": false,
+                  "isolated": false
+                }
+              ]
+            }
+          },
+          {
+            "name": "Group operations",
+            "icon": "ad_group",
+            "iconTheme": "material-symbols-rounded",
+            "type": "button",
+            "selectWorkflow": {
+              "quickSelectKey": "G",
+              "actions": [
+                {
+                  "type": "open-menu",
+                  "menu": "Group operations"
+                }
+              ]
+            }
+          },
+          {
+            "name": "Focus left",
+            "icon": "arrow_back",
+            "iconTheme": "material-symbols-rounded",
+            "type": "button",
+            "angle": 270,
+            "selectWorkflow": {
+              "quickSelectKey": "A",
+              "actions": [
+                {
+                  "type": "close-menu"
+                },
+                {
+                  "type": "execute-command",
+                  "command": "hyprctl dispatch 'hl.dsp.focus({direction=\"left\"})'",
+                  "detached": false,
+                  "isolated": false
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "shortcut": "",
+      "shortcutID": "window-ops",
+      "useFixedPosition": false,
+      "fixedMenuPosition": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "anchored": false,
+      "hoverMode": true,
+      "tags": [
+        "quick"
+      ]
+    },
+    {
+      "root": {
+        "name": "Group operations",
+        "icon": "ad_group",
+        "iconTheme": "material-symbols-rounded",
+        "type": "root",
+        "activateWorkflow": {
+          "quickSelectKey": "Escape",
+          "actions": [
+            {
+              "type": "close-menu"
+            }
+          ]
+        },
+        "children": [
+          {
+            "name": "Group previous",
+            "icon": "chevron_left",
+            "iconTheme": "material-symbols-rounded",
+            "type": "button",
+            "angle": 270,
+            "selectWorkflow": {
+              "quickSelectKey": "A",
+              "actions": [
+                {
+                  "type": "close-menu"
+                },
+                {
+                  "type": "execute-command",
+                  "command": "hyprctl dispatch 'hl.dsp.group.prev()'",
+                  "detached": false,
+                  "isolated": false
+                }
+              ]
+            }
+          },
+          {
+            "name": "Group move back",
+            "icon": "keyboard_double_arrow_left",
+            "iconTheme": "material-symbols-rounded",
+            "type": "button",
+            "selectWorkflow": {
+              "quickSelectKey": "Q",
+              "actions": [
+                {
+                  "type": "close-menu"
+                },
+                {
+                  "type": "execute-command",
+                  "command": "hyprctl dispatch 'hl.dsp.group.move_window({forward=false})'",
+                  "detached": false,
+                  "isolated": false
+                }
+              ]
+            }
+          },
+          {
+            "name": "Group move back",
+            "icon": "keyboard_double_arrow_right",
+            "iconTheme": "material-symbols-rounded",
+            "type": "button",
+            "selectWorkflow": {
+              "quickSelectKey": "E",
+              "actions": [
+                {
+                  "type": "close-menu"
+                },
+                {
+                  "type": "execute-command",
+                  "command": "hyprctl dispatch 'hl.dsp.group.move_window({forward=true})'",
+                  "detached": false,
+                  "isolated": false
+                }
+              ]
+            }
+          },
+          {
+            "name": "Group next",
+            "icon": "chevron_right",
+            "iconTheme": "material-symbols-rounded",
+            "type": "button",
+            "angle": 450,
+            "selectWorkflow": {
+              "quickSelectKey": "D",
+              "actions": [
+                {
+                  "type": "close-menu"
+                },
+                {
+                  "type": "execute-command",
+                  "command": "hyprctl dispatch 'hl.dsp.group.next()'",
+                  "detached": false,
+                  "isolated": false
+                }
+              ]
+            }
+          },
+          {
+            "name": "Ungroup",
+            "icon": "ungroup",
+            "iconTheme": "material-symbols-rounded",
+            "type": "button",
+            "selectWorkflow": {
+              "quickSelectKey": "G",
+              "actions": [
+                {
+                  "type": "close-menu"
+                },
+                {
+                  "type": "execute-command",
+                  "command": "hyprctl dispatch 'hl.dsp.window.move({out_of_group=true})'",
+                  "detached": false,
+                  "isolated": false
+                }
+              ]
+            }
+          },
+          {
+            "name": "Toggle group",
+            "icon": "ad_group_off",
+            "iconTheme": "material-symbols-rounded",
+            "type": "button",
+            "selectWorkflow": {
+              "quickSelectKey": "G",
+              "actions": [
+                {
+                  "type": "close-menu"
+                },
+                {
+                  "type": "execute-command",
+                  "command": "hyprctl dispatch 'hl.dsp.group.toggle()'",
+                  "detached": false,
+                  "isolated": false
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "shortcut": "",
+      "shortcutID": "group-ops",
+      "useFixedPosition": false,
+      "fixedMenuPosition": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "anchored": false,
+      "hoverMode": true,
+      "tags": [
+        "quick"
+      ]
+    }
+  ],
+  "collections": []
+}

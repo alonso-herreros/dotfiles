@@ -43,6 +43,7 @@
         - config/vimium
         - config/anki
         - config/Code
+        - config/kando # Why are you like this...
 
     # App flags - removed trailing slash to specify ~/.config/ twice
     ~/.config:
@@ -64,6 +65,9 @@
     ~/.config/Code/User/:
       glob: true
       path: config/Code/User/*
+    ~/.config/kando/:
+      glob: true
+      path: config/kando/*
 
     # Desktop Entries
     ~/.local/share/applications/:
