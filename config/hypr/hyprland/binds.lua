@@ -506,6 +506,10 @@ bind("SUPER + Q",          exec(A.terminal),       F("u"))
 bind("SUPER + Return",     exec(A.terminal),       F("u"))
 bind("SUPER+ALT + Return", exec(A.terminal_float), F("u"))
 
+bind("SUPER + z", hl.dsp.global("menu.kando.Kando:main-menu"), F("u"))
+bind("SUPER + x", hl.dsp.global("menu.kando.Kando:window-ops"), F("u"))
+bind("SUPER+ALT + x", hl.dsp.global("menu.kando.Kando:group-ops"), F("u"))
+
 bind("SUPER + R",     exec(A.menu),              F("u")) -- Windows parallel
 bind("XF86HomePage",  exec("A.menu"),            F("u"))
 
@@ -529,10 +533,10 @@ bind("XF86Tools",     cmd(A.specialworkspace_tmp .. A.music), F("u"))
 bind("SUPER + W",     exec(A.chat),                           F("u"))
 bind("SUPER+ALT + W", cmd(A.specialworkspace_tmp .. A.chat),  F("u"))
 
-bind("SUPER + X",     exec(A.xmpp),                           F("u"))
-bind("SUPER+ALT + X", cmd(A.specialworkspace_tmp .. A.xmpp),  F("u"))
+bind("SUPER + M",     exec(A.xmpp),                           F("u"))
+bind("SUPER+ALT + M", cmd(A.specialworkspace_tmp .. A.xmpp),  F("u"))
 
-bind("SUPER + C",     exec(A.code),                           F("u"))
+bind("SUPER + d",     exec(A.code),                           F("u"))
 
 bind("SUPER + A",     exec(A.anki),                           F("u"))
 bind("SUPER+ALT + A", cmd(A.specialworkspace_tmp .. A.anki),  F("u"))
