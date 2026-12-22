@@ -536,8 +536,6 @@ bind("SUPER+ALT + W", cmd(A.specialworkspace_tmp .. A.chat),  F("u"))
 bind("SUPER + M",     exec(A.xmpp),                           F("u"))
 bind("SUPER+ALT + M", cmd(A.specialworkspace_tmp .. A.xmpp),  F("u"))
 
-bind("SUPER + d",     exec(A.code),                           F("u"))
-
 bind("SUPER + A",     exec(A.anki),                           F("u"))
 bind("SUPER+ALT + A", cmd(A.specialworkspace_tmp .. A.anki),  F("u"))
 
